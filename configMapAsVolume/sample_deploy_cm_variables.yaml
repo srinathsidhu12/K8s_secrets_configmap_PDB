@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend-container
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
+        env:
+        - name: APP
+          valueFrom:
+            configMapKeyRef:
+              name: frontend-cm
+              key: app
+        - name: Environment
+          valueFrom:
+            configMapKeyRef:
+              name: frontend-cm
+              key: environment
+        

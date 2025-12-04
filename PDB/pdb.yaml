@@ -1,0 +1,14 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nginx-app-pdb
+spec:
+  minAvailable: 4  #minimum number of pods must always be available,even during disruption
+  selector:
+    matchLabels:
+      app: nginx 
+
+
+
+
+

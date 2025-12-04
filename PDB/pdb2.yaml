@@ -1,0 +1,9 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nginx-app-pdb
+spec:
+  maxUnavailable: 2  #maximum number of Pods that can be disrupted during voluntary operations like node draining.`
+  selector:
+    matchLabels:
+      app: nginx
